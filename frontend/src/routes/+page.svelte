@@ -7,7 +7,7 @@
 </script>
 
 <header class="masthead">
-	<a class="brand" href="/">
+	<a class="brand" href="/" aria-label="{company.name} home">
 		<img src={mark} alt="" width="30" height="30" />
 		<span>{company.name}</span>
 	</a>

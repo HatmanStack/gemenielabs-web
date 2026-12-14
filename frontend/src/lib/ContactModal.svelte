@@ -10,6 +10,25 @@
 
 	const API_URL = import.meta.env.VITE_CONTACT_API_URL || '';
 
+	let dialog = $state<HTMLDivElement>();
+	let opener: HTMLElement | null = null;
+
+	// On open, move focus into the dialog; on close, hand it back to whatever opened it.
+	$effect(() => {
+		if (!open || !dialog) return;
+		opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+		(dialog.querySelector<HTMLElement>('input') ?? dialog).focus();
+		return () => {
+			opener?.focus();
+			opener = null;
+		};
+	});
+
+	// The form is replaced by the confirmation, which would otherwise drop focus to the page.
+	$effect(() => {
+		if (sent) dialog?.focus();
+	});
+
 	async function handleSubmit(e: Event) {
 		e.preventDefault();
 		if (!name || !email || !message) return;
@@ -44,7 +63,33 @@
 	}
 
 	function handleKeydown(e: KeyboardEvent) {
-		if (e.key === 'Escape') close();
+		if (!open || !dialog) return;
+		if (e.key === 'Escape') {
+			close();
+			return;
+		}
+		if (e.key !== 'Tab') return;
+
+		// Keep Tab inside the dialog.
+		const items = [
+			...dialog.querySelectorAll<HTMLElement>('button:not([disabled]), input, textarea, a[href]'),
+		];
+		const first = items[0];
+		const last = items[items.length - 1];
+		const active = document.activeElement;
+		if (!first) {
+			e.preventDefault();
+			dialog.focus();
+		} else if (!dialog.contains(active)) {
+			e.preventDefault();
+			first.focus();
+		} else if (e.shiftKey && (active === first || active === dialog)) {
+			e.preventDefault();
+			last.focus();
+		} else if (!e.shiftKey && active === last) {
+			e.preventDefault();
+			first.focus();
+		}
 	}
 </script>
 
@@ -55,7 +100,7 @@
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="overlay" onclick={close}>
 		<!-- svelte-ignore a11y_click_events_have_key_events -->
-		<div class="modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" onclick={(e) => e.stopPropagation()}>
+		<div class="modal" bind:this={dialog} tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" onclick={(e) => e.stopPropagation()}>
 			<button class="close-btn" type="button" aria-label="Close" onclick={close}>&times;</button>
 
 			{#if sent}
@@ -112,6 +157,10 @@
 		border: 1px solid var(--rule);
 		border-radius: 1rem;
 		font-family: var(--display);
+	}
+
+	.modal:focus {
+		outline: none;
 	}
 
 	.close-btn {
