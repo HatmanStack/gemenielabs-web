@@ -31,7 +31,7 @@
 			email = '';
 			message = '';
 		} catch (_e) {
-			error = 'Failed to send message. Please try again.';
+			error = 'Message not sent. Check your connection and try again.';
 		} finally {
 			sending = false;
 		}
@@ -51,20 +51,21 @@
 <svelte:window onkeydown={handleKeydown} />
 
 {#if open}
-	<!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="overlay" onclick={close}>
-		<!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
-		<div class="modal" onclick={(e) => e.stopPropagation()}>
-			<button class="close-btn" onclick={close}>&times;</button>
+		<!-- svelte-ignore a11y_click_events_have_key_events -->
+		<div class="modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" onclick={(e) => e.stopPropagation()}>
+			<button class="close-btn" type="button" aria-label="Close" onclick={close}>&times;</button>
 
 			{#if sent}
 				<div class="success">
-					<h2>Message Sent</h2>
-					<p>Thanks for reaching out. We'll get back to you soon.</p>
-					<button class="btn" onclick={close}>Close</button>
+					<h2 id="contact-modal-title">Message sent</h2>
+					<p>Thanks. Expect a reply by email.</p>
+					<button class="button" type="button" onclick={close}>Close</button>
 				</div>
 			{:else}
-				<h2>Get in Touch</h2>
+				<h2 id="contact-modal-title">Send a message</h2>
 				<form onsubmit={handleSubmit}>
 					<label>
 						Name
@@ -79,10 +80,10 @@
 						<textarea bind:value={message} rows="4" required></textarea>
 					</label>
 					{#if error}
-						<p class="error">{error}</p>
+						<p class="error" role="alert">{error}</p>
 					{/if}
-					<button class="btn" type="submit" disabled={sending}>
-						{sending ? 'Sending...' : 'Send Message'}
+					<button class="button" type="submit" disabled={sending}>
+						{sending ? 'Sending…' : 'Send message'}
 					</button>
 				</form>
 			{/if}
@@ -94,7 +95,7 @@
 	.overlay {
 		position: fixed;
 		inset: 0;
-		background: rgba(0, 0, 0, 0.8);
+		background: rgb(20 13 8 / 0.82);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -103,35 +104,36 @@
 	}
 
 	.modal {
-		background: #141414;
-		border: 1px solid #262626;
-		border-radius: 12px;
-		padding: 2rem;
-		width: 100%;
-		max-width: 400px;
 		position: relative;
+		width: 100%;
+		max-width: 27rem;
+		padding: 2rem;
+		background: var(--bark);
+		border: 1px solid var(--rule);
+		border-radius: 1rem;
+		font-family: var(--display);
 	}
 
 	.close-btn {
 		position: absolute;
-		top: 1rem;
-		right: 1rem;
+		top: 0.75rem;
+		right: 0.9rem;
+		padding: 0.25rem 0.5rem;
 		background: none;
 		border: none;
-		color: #737373;
-		font-size: 1.5rem;
-		cursor: pointer;
+		color: var(--clay);
+		font-size: 1.6rem;
 		line-height: 1;
+		cursor: pointer;
 	}
 
 	.close-btn:hover {
-		color: #e5e5e5;
+		color: var(--bone);
 	}
 
 	h2 {
 		margin-bottom: 1.5rem;
-		font-size: 1.25rem;
-		color: #e5e5e5;
+		font-size: 1.5rem;
 	}
 
 	form {
@@ -143,62 +145,46 @@
 	label {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
-		font-size: 0.875rem;
-		color: #737373;
+		gap: 0.4rem;
+		font-size: var(--step--1);
+		color: var(--clay);
 	}
 
-	input, textarea {
-		background: #0a0a0a;
-		border: 1px solid #262626;
-		border-radius: 6px;
-		padding: 0.75rem;
-		color: #e5e5e5;
+	input,
+	textarea {
+		padding: 0.7rem 0.8rem;
+		background: var(--umber);
+		border: 1px solid var(--rule);
+		border-radius: 0.5rem;
+		color: var(--bone);
+		font: inherit;
 		font-size: 1rem;
-		font-family: inherit;
 	}
 
-	input:focus, textarea:focus {
-		outline: none;
-		border-color: #3b82f6;
+	input:focus-visible,
+	textarea:focus-visible {
+		outline: 2px solid var(--orange);
+		outline-offset: 1px;
 	}
 
 	textarea {
 		resize: vertical;
-		min-height: 100px;
+		min-height: 7rem;
 	}
 
-	.btn {
-		background: #3b82f6;
-		color: white;
-		border: none;
-		border-radius: 6px;
-		padding: 0.75rem 1.5rem;
-		font-size: 1rem;
-		cursor: pointer;
+	form .button {
+		align-self: flex-start;
 		margin-top: 0.5rem;
 	}
 
-	.btn:hover:not(:disabled) {
-		background: #2563eb;
-	}
-
-	.btn:disabled {
-		opacity: 0.6;
-		cursor: not-allowed;
-	}
-
 	.error {
-		color: #ef4444;
-		font-size: 0.875rem;
-	}
-
-	.success {
-		text-align: center;
+		color: #ffb199;
+		font-size: var(--step--1);
 	}
 
 	.success p {
-		color: #737373;
 		margin-bottom: 1.5rem;
+		font-family: var(--text);
+		font-size: var(--step-0);
 	}
 </style>

@@ -1,21 +1,22 @@
+import materialBrief from '$lib/assets/projects/materialbrief.svg';
+import warmDegrees from '$lib/assets/projects/warmdegrees.svg';
+import ragStack from '$lib/assets/projects/ragstack.jpg';
+import localNano from '$lib/assets/projects/local_nano.jpg';
+
 export const seo = {
   siteUrl: 'https://gemenielabs.hatstack.fun',
-  title: 'Gemenie Labs | Mobile & Web Applications Powered by AI',
-  description: 'Building modern applications with AI, cloud, and cutting-edge frameworks. From document intelligence to family memory preservation, creating useful software that solves real problems.',
+  title: 'Gemenie Labs | Applied AI software',
+  description: 'Gemenie Labs is an independent software studio building applied AI products: Material Brief, WarmDegrees, RAGStack and Local Nano.',
   image: '/og-image.jpg',
   twitterHandle: '@HatmanStack',
 };
 
 export const company = {
   name: 'Gemenie Labs',
-  tagline: 'Mobile & Web Applications Powered by AI',
-  about: 'We build modern applications that leverage AI, cloud infrastructure, and cutting-edge frameworks. From document intelligence to family memory preservation, our focus is creating useful software that solves real problems.',
-  services: [
-    'Mobile App Development (React Native, Expo)',
-    'AI/ML Integration & Generative Models',
-    'Cloud Architecture (AWS, GCP, Azure)',
-    'Data Pipelines & Analytics',
-  ],
+  tagline: 'Applied AI software from an independent studio',
+  headline: 'Applied AI software from an independent studio.',
+  about: ['Gemenie Labs designs, builds and operates its own products across web, mobile, cloud and the browser. The work spans full-stack applications, cross-platform mobile apps, serverless infrastructure on AWS, and AI systems from on-device models to retrieval and agents.'],
+  portfolioUrl: 'https://portfolio.hatstack.fun',
 };
 
 export const links = [
@@ -23,37 +24,52 @@ export const links = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/christopher-galliart-gemenie-labs' },
   { name: 'Twitter', url: 'https://twitter.com/HatmanStack' },
   { name: 'YouTube', url: 'https://www.youtube.com/@gemenielabs' },
-  { name: 'HuggingFace', url: 'https://huggingface.co/Hatman' },
+  { name: 'Hugging Face', url: 'https://huggingface.co/Hatman' },
 ];
 
-export const projects = [
+export type Project = {
+  name: string;
+  kind: string;
+  description: string;
+  image: string;
+  note?: string;
+  links: { label: string; url: string }[];
+};
+
+export const projects: Project[] = [
+  {
+    name: 'Material Brief',
+    kind: 'Email and web app',
+    description: 'A morning email covering what changed overnight for the stocks you hold. Each ticker has its own model, fitted to that stock’s history, which reads the full coverage and predicts how the price will move. Every prediction is graded in public.',
+    image: materialBrief,
+    links: [{ label: 'Visit materialbrief.com', url: 'https://materialbrief.com' }],
+  },
+  {
+    name: 'WarmDegrees',
+    kind: 'In development',
+    description: 'An autonomous agent that works toward your professional goals. It plans the steps and handles LinkedIn interactions for you, in your voice and under your direction. You keep as much or as little control as you want, from approving every step to letting it run.',
+    image: warmDegrees,
+    links: [{ label: 'Visit warmdegrees.com', url: 'https://warmdegrees.com' }],
+  },
   {
     name: 'RAGStack',
-    description: 'Serverless document processing platform with AI-powered chat and retrieval-augmented generation. Upload documents, extract text with OCR, and query using Amazon Bedrock. Demo: guest@hatstack.fun / Guest@123',
-    tech: ['Python', 'AWS Lambda', 'React', 'Bedrock'],
-    url: 'https://dhrmkxyt1t9pb.cloudfront.net/',
-    github: 'https://github.com/HatmanStack/RAGStack-Lambda',
+    kind: 'Open source, runs on AWS',
+    description: 'Multimodal search and chat over private documents, images, audio and video, with sources cited. It deploys into your own AWS account, scales to zero when idle, and comes with a chat agent you can embed in any site.',
+    image: ragStack,
+    note: 'Guest login for the demo: guest@hatstack.fun, password Guest@123',
+    links: [
+      { label: 'Try the demo', url: 'https://dhrmkxyt1t9pb.cloudfront.net/' },
+      { label: 'View the source', url: 'https://github.com/HatmanStack/RAGStack-Lambda' },
+    ],
   },
   {
-    name: 'Family Archive',
-    description: 'Private family platform for preserving and sharing memories. Upload scanned letters with AI transcription and search your family archive conversationally.',
-    tech: ['SvelteKit', 'AWS Lambda', 'DynamoDB'],
-    url: 'https://showcase-htt.hatstack.fun/',
-    github: 'https://github.com/HatmanStack/family-archive-document-ai',
-  },
-  {
-    name: 'Float',
-    description: 'AI-powered meditation app that transforms stressful moments into personalized guided meditations using Google Gemini and OpenAI TTS.',
-    tech: ['React Native', 'Expo', 'AWS Lambda', 'Python'],
-    url: 'https://float.hatstack.fun',
-    github: 'https://github.com/HatmanStack/float',
-  },
-  {
-    name: '3D Portfolio',
-    description: '3D interactive portfolio built with Three.js and React Fiber. Explore projects in an immersive environment with clickable objects and Blender-generated assets.',
-    tech: ['Three.js', 'React', 'Blender'],
-    url: 'https://credentials.hatstack.fun',
-    github: 'https://github.com/HatmanStack/credentials-canvas',
+    name: 'Local Nano',
+    kind: 'Chrome extension, open source',
+    description: 'A browser assistant that runs entirely on-device. It rewrites selected text in place and answers questions about the current page, using WebGPU, with no data leaving the machine.',
+    image: localNano,
+    links: [
+      { label: 'Add to Chrome', url: 'https://chromewebstore.google.com/detail/local-nano/ilcmgldolaplehcdgmbgofkbenlmekpe' },
+      { label: 'View the source', url: 'https://github.com/HatmanStack/local-nano' },
+    ],
   },
 ];
-
